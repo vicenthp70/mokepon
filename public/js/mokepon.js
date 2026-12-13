@@ -155,7 +155,7 @@ function iniciarJuego() {
 }
 
 function unirseAlJuego() {
-    fetch("http://192.168.100.10:8080/unirse")
+    fetch("https://mokepon-peach.vercel.app/unirse")
     .then((res) => {
         if (res.ok) {
             res.text()
@@ -193,7 +193,7 @@ function seleccionarMascotaJugador() {
 
 
 function seleccionarMokepon(mascotaJugador) {
-    fetch(`http://192.168.100.10:8080/mokepon/${jugadorId}`, {
+    fetch(`https://mokepon-peach.vercel.app/mokepon/${jugadorId}`, {
         method: "post",
         headers: {
             "Content-Type": "application/json"
@@ -259,7 +259,7 @@ function secuenciaAtaque() {
 function enviarAtaques() {
     console.log('Enviar ataques', ataqueJugador);
 
-    fetch(`http://192.168.100.10:8080/mokepon/${jugadorId}/ataques`, {
+    fetch(`https://mokepon-peach.vercel.app/mokepon/${jugadorId}/ataques`, {
         method: "post",
         headers: {
             "Content-Type": "application/json"
@@ -275,7 +275,7 @@ function enviarAtaques() {
 function obtenerAtaques() {
     console.log('OBTENER ATAQUES');
     
-    fetch(`http://192.168.100.10:8080/mokepon/${enemigoId}/ataques`)
+    fetch(`https://mokepon-peach.vercel.app/mokepon/${enemigoId}/ataques`)
         .then(function (res) {
             if (res.ok) {
                 res.json()
@@ -420,7 +420,7 @@ function pintarCanvas() {
 }
 
 function enviarPosicion(x, y) {
-    fetch(`http://192.168.100.10:8080/mokepon/${jugadorId}/posicion`, {
+    fetch(`https://mokepon-peach.vercel.app/mokepon/${jugadorId}/posicion`, {
         method: "post",
         headers: {
             "Content-Type": "application/json"
