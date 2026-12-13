@@ -3,7 +3,7 @@ const cors = require("cors")
 
 const app = express()
 
-app.use(express.static('public'))
+app.use(express.static(require('path').join(__dirname, 'public')))
 app.use(cors())
 app.use(express.json())
 
@@ -101,6 +101,10 @@ app.get("/mokepon/:jugadorId/ataques", (req, res) => {
   })
 })
 
-app.listen(process.env.PORT || 8080, () => {
-  console.log("Servidor funcionando")
-})
+if (require.main === module) {
+  app.listen(process.env.PORT || 8080, () => {
+    console.log("Servidor funcionando")
+  })
+}
+
+module.exports = app
